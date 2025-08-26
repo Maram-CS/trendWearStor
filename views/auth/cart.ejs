@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+</head>
+<body>
+    <header>
+        <h1>Your purchases</h1>
+        <nav>
+            <span class="head">
+            <a href="home.html"  title="home">home</a>
+            <a href="products.html"  title="products">products</a>
+            <a href="contact.html"  title="contact">contact</a>
+            <a href="cart.html"  title="other">cart</a>
+            </span>
+        </nav>
+    </header>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart</title>
+    <style>
+        header {
+            padding: 20px;
+            text-align: center;
+            font-size: 20px;
+            background-color: #eee;
+            margin: auto;
+        }
+        .head a {
+            text-decoration: none;
+            margin-right:15px;
+            margin-left: 15px;
+            border-radius:20px ;
+            border: 2px solid rgb(0, 123, 255);
+            margin-bottom: 20px;
+            padding: 10px;
+            display: inline-block;
+            text-align: center;
+    
+        }
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .cart-item img {
+            width: 100px;
+            height: auto;
+            margin-right: 20px;
+        }
+        .cart-item div {
+            margin-right: 20px;
+        }
+        .quantity {
+            display: flex;
+            align-items: center;
+        }
+        .quantity input {
+            width: 40px;
+            text-align: center;
+        }
+        .total {
+            font-weight: bold;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Your Shopping Cart</h1>
+<div id="cart-items"></div>
+<div class="total">Total Price: $<span id="total-price">0.00</span></div>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    let cartContainer = document.getElementById("cart-items");
+    let totalPrice = 0;
+
+    console.log("Loaded cart:", cartItems); // ✅ تحقق مما يتم تحميله
+
+    if (cartItems.length === 0) {
+        cartContainer.innerHTML = "<p>Your cart is empty.</p>";
+    } else {
+        cartContainer.innerHTML = "";
+        cartItems.forEach((item, index) => {
+            let itemTotal = item.price * item.quantity;
+            totalPrice += itemTotal;
+
+            cartContainer.innerHTML += `
+                <div>
+                    <p><b>${item.name}</b> (${item.size}, ${item.color}) - $${item.price} x ${item.quantity} = $${itemTotal}</p>
+                    <button onclick="removeFromCart(${index})">Remove</button>
+                </div>
+                <hr>
+            `;
+        });
+    }
+
+    document.getElementById("total-price").innerText = `Total Price: $${totalPrice}`;
+});
+
+function removeFromCart(index) {
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    cartItems.splice(index, 1);
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+    location.reload();
+}
+</script>
+
+
+</body>
+</html>
+</body>
+</html>

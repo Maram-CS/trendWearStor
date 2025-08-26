@@ -76,4 +76,6 @@ const deleteProductFromCart = async (req,res,next) => {
     }
 }
 
+
+
 export {addCart,getAllCarts,getCart,deleteProduct,deleteProductFromCart};

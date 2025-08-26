@@ -5,8 +5,9 @@ const cart = Router();
 
 cart.post("/add",addCart);
 cart.get ("/",getAllCarts);
-cart.get("/cart",getCart);
+cart.get("/:id",getCart);
 cart.delete("/cart/:cartId/product/:productId",deleteProductFromCart);
 cart.delete("/:id",deleteProduct);
+
 
 export default cart;

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>product-nb1</title>
+</head>
+<body>
+    <figure>
+    <img src="/img/img1.jpg" alt="this product is currently unavailable">
+    
+    <fieldset>
+        <legend><h2>jumpers</h2></legend>
+        <span>
+            <b>Size:</b> <button>XS</button>
+            <button>S</button> 
+            <button>M</button>
+            <button>L</button>
+            <button>XL</button> 
+            <button>XXL</button>
+        </span>
+        <br>
+        <br>
+        <b>color:</b><select name="color-pents" id="color">
+                <option value="1">white</option>
+                <option value="2">black</option>
+                <option value="3">gray</option>
+        </select>
+        <button class="add-to-cart" onclick="addToCart('Loose-fitting beige pants with adjustable drawstrings', 300)">Add to Cart</button>
+        <span>300$</span>
+        <h3>Loose-fitting beige pants <br> with adjustable drawstrings</h3>
+    </fieldset>
+    <script>
+    function addToCart(itemName, itemPrice) {
+    // الحصول على اللون المحدد
+    let colorSelect = document.getElementById("color");
+    let selectedColor = colorSelect.options[colorSelect.selectedIndex].text;
+
+    // الحصول على الحجم المحدد
+    let selectedSize = document.querySelector("fieldset span button.selected");
+    
+    if (!selectedSize) {
+        alert("Please select a size before adding to the cart.");
+        return;
+    }
+    
+    selectedSize = selectedSize.innerText; // الحصول على نص الحجم المختار
+
+    // استرجاع محتويات العربة من localStorage
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+    // البحث عن العنصر في العربة بناءً على الاسم والحجم واللون
+    let existingItem = cartItems.find(item => 
+        item.name === itemName && item.size === selectedSize && item.color === selectedColor
+    );
+
+    if (existingItem) {
+        // زيادة الكمية إذا كان العنصر موجودًا بالفعل بنفس الحجم واللون
+        existingItem.quantity += 1;
+    } else {
+        // إضافة عنصر جديد إلى العربة
+        cartItems.push({ 
+            name: itemName, 
+            price: itemPrice, 
+            size: selectedSize, 
+            color: selectedColor, 
+            quantity: 1 
+        });
+    }
+
+    // حفظ التحديثات في localStorage
+    localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+    // إشعار المستخدم بأن العنصر أُضيف إلى العربة
+    alert(`${itemName} (${selectedSize}, ${selectedColor}) has been added to the cart!`);
+    
+    // إعادة التوجيه إلى صفحة العربة
+    window.location.href = 'cart.html';
+}
+
+// تفعيل اختيار الحجم عند النقر
+document.addEventListener("DOMContentLoaded", function() {
+    let sizeButtons = document.querySelectorAll("fieldset span button");
+    sizeButtons.forEach(button => {
+        button.addEventListener("click", function() {
+            sizeButtons.forEach(btn => btn.classList.remove("selected"));
+            this.classList.add("selected");
+        });
+    });
+});
+
+    
+
+</script>
+
+    
+    </script>
+    </figure>
+    <figcaption><h2 id="h2"><strong> Casual Outfit a perfect blend of elegance and<br> comfort for a sleek, modern look.</strong>"</h2> </figcaption>
+    <style>
+        img {
+            width: 400px;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            vertical-align: middle;
+        }
+        figure {
+            display: flex;
+            gap: 10px;
+        }     
+        body {
+            background-image: url(../daw/photo_2025-03-10_13-49-20.jpg);
+        }
+        h2 {
+            color:rgb(123, 97, 97)
+        }
+        #h2 {
+            color:rgb(255, 255, 255)
+        }
+        span {
+            font-weight: bold;
+        }
+        h3 {
+            color:rgb(255, 255, 255);
+            margin-top: 15px;
+            margin-left: 10px;
+        }
+    
+        
+    
+    </style>
+</body>
+</html>
